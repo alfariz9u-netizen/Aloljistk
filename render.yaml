@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: freightai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r freightai_ru/backend/requirements.txt -r freightai_ru/bot/requirements.txt
+    startCommand: PYTHONPATH=freightai_ru/backend:freightai_ru/bot BACKEND_BASE_URL=http://127.0.0.1:${PORT:-10000} uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-10000}
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: ENVIRONMENT
+        value: production
+      - key: BOT_MODE
+        value: webhook
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_ADMIN_CHAT_ID
+        sync: false
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: BOT_SERVICE_SECRET
+        generateValue: true
+      - key: TELEGRAM_WEBHOOK_SECRET
+        generateValue: true
+      - key: CRON_SECRET
+        generateValue: true
