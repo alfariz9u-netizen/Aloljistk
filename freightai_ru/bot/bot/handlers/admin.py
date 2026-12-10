@@ -64,8 +64,8 @@ async def admin_panel(message: Message):
 
 @router.callback_query(F.data == "adminpanel")
 async def admin_panel_button(callback: CallbackQuery):
-    await _send_admin_panel(callback.message, str(callback.from_user.id))
     await callback.answer()
+    await _send_admin_panel(callback.message, str(callback.from_user.id))
 
 
 @router.callback_query(F.data.startswith("admin:"))
